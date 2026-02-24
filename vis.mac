@@ -1,0 +1,91 @@
+###############################
+# VARIABLES
+###############################
+
+/control/alias world_side 25
+/control/alias bone_radius 2.6
+/control/alias bone_height 5
+/control/alias marrow_radius 1.2
+/control/alias marrow_height 5
+/control/alias metastasis_radius 0.1
+/control/alias n_gusci 10
+
+/control/subtract sourcePos {marrow_radius} {metastasis_radius}
+/control/divide x {metastasis_radius} {n_gusci}
+/control/alias source_radius {metastasis_radius}
+
+
+###############################
+# GEOMETRY
+###############################
+
+/world/exist 0
+/world/side {world_side} cm
+
+/bone/exist 0
+/bone/radius {bone_radius} cm
+/bone/height {bone_height} cm
+
+/marrow/exist 0
+/marrow/radius {marrow_radius} cm
+/marrow/height {marrow_height} cm
+
+/metastasis/radius {metastasis_radius} cm
+
+/run/reinitializeGeometry
+/run/initialize
+
+
+###############################
+# SOURCE PARTICLES
+###############################
+
+# Ag-111
+#/gps/particle ion
+#/gps/ion 47 111 0 0
+
+#Lu-177
+#/gps/particle ion
+#/gps/ion 71 177 0 0
+
+#Re-186
+#/gps/particle ion
+#/gps/ion 75 186 0 0
+
+#Sm-153
+#/gps/particle ion
+#/gps/ion 62 153 0 0
+
+#Sr-89
+#/gps/particle ion
+#/gps/ion 38 89 0 0 
+
+#Ra-223
+/gps/particle ion
+/gps/ion 88 223 0 0 
+
+/gps/energy 0 MeV
+
+#/control/echo {source_radius}
+/gps/pos/type Volume
+/gps/pos/shape Sphere
+/gps/pos/centre 0 {sourcePos} 0 cm
+/gps/pos/radius {source_radius} cm
+#/gps/pos/confine physMetastasis
+
+
+###########################
+# INTERFACCIA GRAFICA
+###########################
+
+/vis/open OGL
+/vis/drawVolume
+/vis/viewer/set/autoRefresh true
+/vis/scene/add/trajectories smooth
+#/vis/scene/add/axes
+/vis/scene/add/eventID
+/vis/scene/add/scale 100 nm
+/vis/scene/endOfEventAction accumulate 100
+/vis/viewer/flush
+/vis/viewer/rebuild
+/vis/enable

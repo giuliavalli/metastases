@@ -1,0 +1,39 @@
+#looping macro
+
+#variables (cm)
+/control/alias world_side 25
+/control/alias bone_radius 2.6
+/control/alias bone_height 5
+/control/alias marrow_radius 1.2
+/control/alias marrow_height 1.2
+/control/alias metastasis_radius 0.1
+/control/alias n_gusci 10
+
+/control/subtract sourcePos {marrow_radius} {metastasis_radius}
+/control/divide x {metastasis_radius} {n_gusci}
+#/control/alias source_radius {x}
+
+# World geometry
+###############################
+/world/exist 0
+/world/side {world_side} cm
+###############################
+
+# Bone geometry
+###############################
+/bone/exist 0
+/bone/radius {bone_radius} cm
+/bone/height {bone_height} cm
+
+/marrow/exist 0
+/marrow/radius {marrow_radius} cm
+/marrow/height {marrow_height} cm
+
+/metastasis/radius {metastasis_radius} cm
+###############################
+
+/run/reinitializeGeometry
+/run/initialize
+
+/control/loop scandet.mac source_radius {x} {metastasis_radius} {x}
+

@@ -1,0 +1,51 @@
+###############################
+# Particles
+###############################
+
+# Ag-111
+#/gps/particle ion
+#/gps/ion 47 111 0 0
+
+#Lu-177
+#/gps/particle ion
+#/gps/ion 71 177 0 0
+
+#Re-186
+#/gps/particle ion
+#/gps/ion 75 186 0 0
+
+#Sm-153
+#/gps/particle ion
+#/gps/ion 62 153 0 0
+
+#Sr-89
+#/gps/particle ion
+#/gps/ion 38 89 0 0 
+
+#Y-90
+/gps/particle ion
+/gps/ion 39 90 0 0 
+
+#Ra-223
+#/gps/particle ion
+#/gps/ion 88 223 0 0 
+
+
+/gps/energy 0 MeV
+
+###############################
+# Source geometry
+###############################
+
+#/control/echo {source_radius}
+/gps/pos/type Volume
+/gps/pos/shape Sphere
+/gps/pos/centre 0 {sourcePos} 0 cm
+/gps/pos/radius {source_radius} cm
+#/gps/pos/confine physMetastasis
+
+###############################
+# Running
+###############################
+/run/printProgress 1000000
+/run/beamOn 10000000
